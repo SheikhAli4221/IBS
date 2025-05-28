@@ -1,0 +1,122 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Drawing.Drawing2D;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using MySql.Data.MySqlClient;
+
+namespace Billing_Solution
+{
+    public partial class MR_Entry : UserControl
+    {
+        public MR_Entry()
+        {
+            InitializeComponent();
+            MakeButtonRounded(button2);
+            MakeButtonRounded(button1);
+        }
+
+        private void MR_Entry_Load(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void MakeButtonRounded(Button button)
+        {
+            int cornerRadius = 20; // Adjust the roundness of the edges
+            GraphicsPath path = new GraphicsPath();
+
+            // Create a rounded rectangle
+            path.AddArc(0, 0, cornerRadius, cornerRadius, 180, 90); // Top-left corner
+            path.AddArc(button.Width - cornerRadius, 0, cornerRadius, cornerRadius, 270, 90); // Top-right
+            path.AddArc(button.Width - cornerRadius, button.Height - cornerRadius, cornerRadius, cornerRadius, 0, 90); // Bottom-right
+            path.AddArc(0, button.Height - cornerRadius, cornerRadius, cornerRadius, 90, 90); // Bottom-left
+            path.CloseFigure();
+
+            // Apply the rounded region to the button
+            button.Region = new Region(path);
+
+            // Optional: Remove default button border
+            button.FlatStyle = FlatStyle.Flat;
+            button.FlatAppearance.BorderSize = 0;
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string code = textBox1.Text;
+            string name = textBox2.Text;
+            string buy = textBox3.Text;
+            string sale = textBox6.Text;
+            string category = textBox5.Text;
+            string quantity = textBox4.Text;
+
+            try
+            {
+                using (MySqlConnection conn = DBConnector.GetConnection())
+                {
+                    conn.Open();
+                    string query = "INSERT INTO stock(prod_id, prod_name, buy_price, sale_price, category, quantity)\r\nVALUES\r\n(@code ,@name ,@buy ,@sale , @category, @quantity);";
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@code", code);
+                    cmd.Parameters.AddWithValue("@name", name);
+                    cmd.Parameters.AddWithValue("@buy", buy);
+                    cmd.Parameters.AddWithValue("@sale", sale);
+                    cmd.Parameters.AddWithValue("@category", category);
+                    cmd.Parameters.AddWithValue("@quantity", quantity);
+
+                    MySqlDataReader reader = cmd.ExecuteReader();
+
+                    reader.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+
+
+        }
+        private void button2_Click(object sender, EventArgs e)
+        {
+            string code = textBox1.Text;
+            string name = textBox2.Text;
+            string buy = textBox3.Text;
+            string sale = textBox6.Text;
+            string category = textBox5.Text;
+            string quantity = textBox4.Text;
+
+            try
+            {
+                using (MySqlConnection conn = DBConnector.GetConnection())
+                {
+                    conn.Open();
+                    if (textBox1.Text != "" && textBox4.Text != "")
+                    {
+                        string query = "UPDATE stock\r\nSET quantity = @quantity\r\nWHERE prod_id = @code;\r\n;";
+                        MySqlCommand cmd = new MySqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@code", code);
+                        cmd.Parameters.AddWithValue("@quantity", quantity);
+
+                        MySqlDataReader reader = cmd.ExecuteReader();
+
+                        reader.Close();
+                    }
+                    else
+                    {
+                        MessageBox.Show("Please enter the Item Code and Quantity to update or delete.");
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+    }
+}
