@@ -12,7 +12,7 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class UC_Inventory : UserControl
+    public partial class Inventory : UserControl
     {
         private void LoadData()
         {
@@ -39,11 +39,12 @@ namespace IBS
                 }
             }
         }
-        public UC_Inventory()
+        public Inventory()
         {
             InitializeComponent();
             MakeButtonRounded(button1);
             MakeButtonRounded(button2);
+            MakeButtonRounded(button3);
             LoadData();
         }
 
@@ -91,6 +92,7 @@ namespace IBS
                     cmd.Parameters.AddWithValue("@quantity", quantity);
 
                     cmd.ExecuteNonQuery();
+                    MessageBox.Show("Product Added.");
                     LoadData();
                 }
             }
@@ -114,9 +116,15 @@ namespace IBS
                     conn.Open();
                     string query;
                     if (textBox1.Text != "" && textBox4.Text != "")
+                    {
                         query = "UPDATE stock\r\nSET quantity = @quantity\r\nWHERE prod_id = @code;\r\n;";
+                        MessageBox.Show("Stock Updated.");
+                    }
                     else if (textBox4.Text == "" && textBox1.Text != "")
+                    {
                         query = "DELETE FROM stock\r\nWHERE prod_id = @code;";
+                        MessageBox.Show("Product Deleted.");
+                    }
                     else
                     {
                         MessageBox.Show("Please enter the Item Code and Quantity to update or delete.");
@@ -130,14 +138,42 @@ namespace IBS
 
                     reader.Close();
                     LoadData();
-                    
-                    
+
+
 
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show("Error: " + ex.Message);
+            }
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            using (MySqlConnection conn = DBConnector.GetConnection())
+            {
+                string search = textBox7.Text;
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT prod_id AS ItemCode, prod_name AS ProductName, buy_price AS BuyPrice, sale_price AS SalePrice, category AS Category, quantity AS Quantity FROM stock WHERE prod_id = @search OR prod_name = @search;"; // your table or custom SELECT
+                    MySqlCommand cmd = new MySqlCommand(query, conn);
+                    cmd.Parameters.AddWithValue("@search", search);
+                    MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+
+                    dataGridView1.DataSource = dt; // bind to DataGridView
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error: " + ex.Message);
+                }
+                finally
+                {
+                    conn.Close();
+                }
             }
         }
     }

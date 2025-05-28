@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class ZH_GenerateInvoice
+    partial class GenerateInvoice
     {
         /// <summary> 
         /// Required designer variable.

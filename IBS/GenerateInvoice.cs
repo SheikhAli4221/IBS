@@ -12,9 +12,9 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class ZH_GenerateInvoice : UserControl
+    public partial class GenerateInvoice : UserControl
     {
-        public ZH_GenerateInvoice()
+        public GenerateInvoice()
         {
             InitializeComponent();
             LoadProductNames();

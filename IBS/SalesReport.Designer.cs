@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class UC_SalesReport
+    partial class SalesReport
     {
         /// <summary> 
         /// Required designer variable.

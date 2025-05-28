@@ -12,9 +12,9 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class UC_SalesReport : UserControl
+    public partial class SalesReport : UserControl
     {
-        public UC_SalesReport()
+        public SalesReport()
         {
             InitializeComponent();
             MakeButtonRounded(button1);

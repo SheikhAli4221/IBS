@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class MR_Damage2
+    partial class Damage
     {
         /// <summary> 
         /// Required designer variable.

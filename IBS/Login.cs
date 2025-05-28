@@ -71,18 +71,6 @@ namespace IBS
                             adminForm.Show();
                             this.Hide();
                         }
-                        else if (role == "inventory" || role == "Inventory")
-                        {
-                            InventoryManager invForm = new InventoryManager();
-                            invForm.Show();
-                            this.Hide();
-                        }
-                        else if (role == "sales" || role == "Sales")
-                        {
-                            SalesMan salesForm = new SalesMan();
-                            salesForm.Show();
-                            this.Hide();
-                        }
                         else
                         {
                             MessageBox.Show("Unknown role. Contact support.");

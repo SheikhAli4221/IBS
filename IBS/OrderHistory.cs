@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -11,15 +12,15 @@ using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
 namespace IBS
+
 {
-    public partial class ZH_StockCheck : UserControl
+    public partial class OrderHistory : UserControl
     {
-        public ZH_StockCheck()
+        public OrderHistory()
         {
             InitializeComponent();
-            LoadProductNames();
             LoadData();
-            MakeButtonRounded(button2);
+            MakeButtonRounded(btnSearch);
         }
 
         private void MakeButtonRounded(Button button)
@@ -43,18 +44,19 @@ namespace IBS
         }
         private void LoadData()
         {
+
             using (MySqlConnection conn = DBConnector.GetConnection())
             {
                 try
                 {
                     conn.Open();
-                    string query = "SELECT prod_id AS ItemCode, prod_name AS ProductName, buy_price AS BuyPrice, sale_price AS SalePrice, category AS Category, quantity AS Quantity FROM stock;"; // your table or custom SELECT
+                    string query = "SELECT u.inv_id AS InvoiceID, u.prod_id AS ProdID, c.prod_name AS ProductName, u.ord_quantity AS Quantity, u.ord_total AS Total FROM `order` u\r\nJOIN stock c ON u.prod_id = c.prod_id;"; // your table or custom SELECT
                     MySqlCommand cmd = new MySqlCommand(query, conn);
                     MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
                     DataTable dt = new DataTable();
                     adapter.Fill(dt);
 
-                    dataGridView1.DataSource = dt; // bind to DataGridView
+                    dataGridViewHIstory.DataSource = dt; // bind to DataGridView
                 }
                 catch (Exception ex)
                 {
@@ -67,69 +69,32 @@ namespace IBS
             }
         }
 
-        private void LoadProductNames()
+        private void btnSearch_Click(object sender, EventArgs e)
         {
+            string invid = textBoxSearch.Text;
             using (MySqlConnection conn = DBConnector.GetConnection())
             {
                 try
                 {
                     conn.Open();
-                    string query = "SELECT prod_name FROM stock";
+                    string query = "SELECT u.inv_id AS InvoiceID, u.prod_id AS ProdID, c.prod_name AS ProductName, u.ord_quantity AS Quantity, u.ord_total AS Total FROM `order` u JOIN stock c ON u.prod_id = c.prod_id WHERE u.inv_id = @invid; "; // your table or custom SELECT
                     MySqlCommand cmd = new MySqlCommand(query, conn);
-                    MySqlDataReader reader = cmd.ExecuteReader();
+                    MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                    cmd.Parameters.AddWithValue("@invid", invid);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
 
-                    AutoCompleteStringCollection collection = new AutoCompleteStringCollection();
-
-                    while (reader.Read())
-                    {
-                        string name = reader.GetString("prod_name");
-                        comboBox1.Items.Add(name);         // For dropdown
-                        collection.Add(name);                    // For auto-complete
-                    }
-
-                    comboBox1.AutoCompleteCustomSource = collection;
+                    dataGridViewHIstory.DataSource = dt; // bind to DataGridView
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show("Error: " + ex.Message);
                 }
-            }
-        }
-
-        private void label2_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            string name = comboBox1.Text;
-            string code = textBox2.Text;
-
-            try
-            {
-                using (MySqlConnection conn = DBConnector.GetConnection())
+                finally
                 {
-                    conn.Open();
-                    string query = "SELECT prod_id AS ItemCode, prod_name AS ProductName, buy_price AS BuyPrice, sale_price AS SalePrice, category AS Category, quantity AS Quantity FROM stock WHERE prod_name = @name OR prod_id = @code;";
-                    MySqlCommand cmd = new MySqlCommand(query, conn);
-                    cmd.Parameters.AddWithValue("@name", name);
-                    cmd.Parameters.AddWithValue("code", code);
-                    cmd.ExecuteNonQuery();
-                    MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
-
-                    dataGridView1.DataSource = dt;
-                    
+                    conn.Close();
                 }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Error: " + ex.Message);
             }
         }
     }
-
-
 }

@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class UC_Supplier
+    partial class Supplier
     {
         /// <summary> 
         /// Required designer variable.
@@ -42,8 +42,8 @@
             label7 = new Label();
             textBox5 = new TextBox();
             label8 = new Label();
-            textBox6 = new TextBox();
             button2 = new Button();
+            dateTimePicker1 = new DateTimePicker();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
@@ -186,13 +186,6 @@
             label8.TabIndex = 16;
             label8.Text = "Total:";
             // 
-            // textBox6
-            // 
-            textBox6.Location = new Point(311, 268);
-            textBox6.Name = "textBox6";
-            textBox6.Size = new Size(250, 27);
-            textBox6.TabIndex = 18;
-            // 
             // button2
             // 
             button2.BackColor = Color.DeepSkyBlue;
@@ -207,13 +200,20 @@
             button2.UseVisualStyleBackColor = false;
             button2.Click += button2_Click;
             // 
-            // UC_Supplier
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(311, 266);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(250, 27);
+            dateTimePicker1.TabIndex = 20;
+            // 
+            // Supplier
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.LightGray;
+            Controls.Add(dateTimePicker1);
             Controls.Add(button2);
-            Controls.Add(textBox6);
             Controls.Add(textBox5);
             Controls.Add(label8);
             Controls.Add(textBox4);
@@ -227,7 +227,7 @@
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(panel1);
-            Name = "UC_Supplier";
+            Name = "Supplier";
             Size = new Size(1129, 720);
             Load += UC_Supplier_Load;
             panel1.ResumeLayout(false);
@@ -255,5 +255,6 @@
         private Label label8;
         private TextBox textBox6;
         private Button button2;
+        private DateTimePicker dateTimePicker1;
     }
 }

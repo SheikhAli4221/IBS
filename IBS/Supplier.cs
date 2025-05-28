@@ -12,9 +12,9 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class UC_Supplier : UserControl
+    public partial class Supplier : UserControl
     {
-        public UC_Supplier()
+        public Supplier()
         {
             InitializeComponent();
             MakeButtonRounded(button1);
@@ -47,7 +47,7 @@ namespace IBS
             string pmntid = textBox2.Text;
             using (MySqlConnection conn = DBConnector.GetConnection())
             {
-                if (string.IsNullOrEmpty(pmntid))
+                if (suppid != "")
                 {
                     try
                     {
@@ -71,7 +71,7 @@ namespace IBS
                         conn.Close();
                     }
                 }
-                else if (string.IsNullOrEmpty(suppid) && string.IsNullOrEmpty(pmntid))
+                else if (suppid == "" && pmntid == "")
                 {
                     MessageBox.Show("Please enter at least Supplier ID");
                     return;
@@ -81,7 +81,7 @@ namespace IBS
                     try
                     {
                         conn.Open();
-                        string query = "SELECT u.sup_id AS SupplierID, u.sup_name AS SupplierName, c.pmnt_id AS PaymentID, c.pmnt_date AS PaymentDate, c.pmnt_amount AS PaymentAmount, c.balance AS Balance, c.total AS Total FROM supplier u JOIN sup_pmnt c ON u.sup_id = c.sup_id WHERE c.sup_id = @suppid && c.pmnt_id = @pmnt_id;"; // your table or custom SELECT
+                        string query = "SELECT u.sup_id AS SupplierID, u.sup_name AS SupplierName, c.pmnt_id AS PaymentID, c.pmnt_date AS PaymentDate, c.pmnt_amount AS PaymentAmount, c.balance AS Balance, c.total AS Total FROM supplier u JOIN sup_pmnt c ON u.sup_id = c.sup_id WHERE u.sup_id = @suppid && c.pmnt_id = @pmnt_id;"; // your table or custom SELECT
                         MySqlCommand cmd = new MySqlCommand(query, conn);
                         cmd.Parameters.AddWithValue("@suppid", suppid);
                         cmd.Parameters.AddWithValue("@pmntid", pmntid);
@@ -125,12 +125,13 @@ namespace IBS
             string pmntamount = textBox4.Text;
 
             string total = textBox5.Text;
-            string date = textBox6.Text;
+            DateTime date = dateTimePicker1.Value.Date;
 
             try
             {
                 using (MySqlConnection conn = DBConnector.GetConnection())
                 {
+                    
                     conn.Open();
                     string query = "INSERT INTO sup_pmnt(sup_id, pmnt_id, pmnt_amount, total, pmnt_date) VALUES(@suppid, @pmntid, @pmntamount, @total, @date);";
                     MySqlCommand cmd = new MySqlCommand(query, conn);
@@ -142,7 +143,7 @@ namespace IBS
 
                     MySqlDataReader reader = cmd.ExecuteReader();
 
-                    MessageBox.Show("Done");
+                    MessageBox.Show("Payment Done");
 
                     reader.Close();
                 }

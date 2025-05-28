@@ -139,9 +139,9 @@
             label5.Font = new Font("Calibri Light", 10.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label5.Location = new Point(360, 690);
             label5.Name = "label5";
-            label5.Size = new Size(649, 21);
+            label5.Size = new Size(700, 21);
             label5.TabIndex = 12;
-            label5.Text = "IBS(Inventory and Billing Solution) is the sole property of Group 7 and all rights are reserved.";
+            label5.Text = "IBS(Inventory and Billing Solution) is the sole property of Ali Hassan Raza and all rights are reserved.";
             // 
             // Login
             // 

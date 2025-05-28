@@ -11,9 +11,9 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class MR_Low : UserControl
+    public partial class Low : UserControl
     {
-        public MR_Low()
+        public Low()
         {
             
             InitializeComponent();

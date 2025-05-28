@@ -12,9 +12,9 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class UC_SupplierDetails : UserControl
+    public partial class SupplierDetails : UserControl
     {
-        public UC_SupplierDetails()
+        public SupplierDetails()
         {
             InitializeComponent();
             MakeButtonRounded(button2);
@@ -93,6 +93,7 @@ namespace IBS
                     MySqlDataReader reader = cmd.ExecuteReader();
 
                     reader.Close();
+                    MessageBox.Show("Supplier Addded.");
                     LoadData();
                 }
             }
@@ -127,6 +128,7 @@ namespace IBS
                     MySqlDataReader reader = cmd.ExecuteReader();
 
                     reader.Close();
+                    MessageBox.Show("Supplier Deleted.");
                     LoadData();
                 }
             }

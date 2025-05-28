@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class UC_SupplierDetails
+    partial class SupplierDetails
     {
         /// <summary> 
         /// Required designer variable.

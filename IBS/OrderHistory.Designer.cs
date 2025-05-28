@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class ZH_OrderHistory
+    partial class OrderHistory
     {
         /// <summary> 
         /// Required designer variable.

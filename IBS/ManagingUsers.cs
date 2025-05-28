@@ -13,9 +13,9 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace IBS
 {
-    public partial class UC_ManagingUsers : UserControl
+    public partial class ManagingUsers : UserControl
     {
-        public UC_ManagingUsers()
+        public ManagingUsers()
         {
             InitializeComponent();
             MakeButtonRounded(button1);
@@ -131,6 +131,7 @@ namespace IBS
                     MySqlDataReader reader = cmd.ExecuteReader();
 
                     reader.Close();
+                    MessageBox.Show("User Addded.");
                     LoadData();
                 }
             }
@@ -164,6 +165,7 @@ namespace IBS
                     MySqlDataReader reader = cmd.ExecuteReader();
 
                     reader.Close();
+                    MessageBox.Show("User Deleted.");
                     LoadData();
                 }
             }

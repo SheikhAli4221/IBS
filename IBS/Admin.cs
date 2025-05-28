@@ -20,6 +20,10 @@ namespace IBS
             MakeButtonRounded(button6);
             MakeButtonRounded(button7);
             MakeButtonRounded(button8);
+            MakeButtonRounded(button10);
+            MakeButtonRounded(button12);
+            MakeButtonRounded(btnGenerateInvoice);
+            MakeButtonRounded(btnOrderHistory);
         }
 
         private void MakeButtonRounded(Button button)
@@ -84,25 +88,25 @@ namespace IBS
 
         private void button2_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new UC_ManagingUsers());
+            LoadUserControl(new ManagingUsers());
             ActivateButton(button2);
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new UC_SalesReport());
+            LoadUserControl(new SalesReport());
             ActivateButton(button3);
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new UC_Supplier());
+            LoadUserControl(new Supplier());
             ActivateButton(button4);
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new UC_Inventory());
+            LoadUserControl(new Inventory());
             ActivateButton(button5);
         }
 
@@ -120,7 +124,7 @@ namespace IBS
 
         private void button7_Click(object sender, EventArgs e)
         {
-            LoadUserControl(new UC_SupplierDetails());
+            LoadUserControl(new SupplierDetails());
             ActivateButton(button7);
         }
 
@@ -133,6 +137,30 @@ namespace IBS
         {
             LoadUserControl(new Home());
             ActivateButton(button8);
+        }
+
+        private void button10_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new Low());
+            ActivateButton(button10);
+        }
+
+        private void button12_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new Damage());
+            ActivateButton(button12);
+        }
+
+        private void btnGenerateInvoice_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new GenerateInvoice());
+            ActivateButton(btnGenerateInvoice);
+        }
+
+        private void btnOrderHistory_Click(object sender, EventArgs e)
+        {
+            LoadUserControl(new OrderHistory());
+            ActivateButton(btnOrderHistory);
         }
     }
 }

@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class MR_Low
+    partial class Low
     {
         /// <summary> 
         /// Required designer variable.

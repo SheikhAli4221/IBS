@@ -12,9 +12,9 @@ using MySql.Data.MySqlClient;
 
 namespace IBS
 {
-    public partial class MR_Damage2 : UserControl
+    public partial class Damage : UserControl
     {
-        public MR_Damage2()
+        public Damage()
         {
             InitializeComponent();
             LoadData();
@@ -106,7 +106,7 @@ namespace IBS
                     cmd.Parameters.AddWithValue("@prodid", prodid);
 
                     MySqlDataReader reader = cmd.ExecuteReader();
-
+                    MessageBox.Show("Product Addded.");
                     reader.Close();
                     LoadData();
                 }

@@ -1,6 +1,6 @@
 ﻿namespace IBS
 {
-    partial class UC_ManagingUsers
+    partial class ManagingUsers
     {
         /// <summary> 
         /// Required designer variable.
