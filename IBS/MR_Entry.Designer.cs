@@ -1,4 +1,4 @@
-﻿namespace Billing_Solution
+﻿namespace IBS
 {
     partial class MR_Entry
     {

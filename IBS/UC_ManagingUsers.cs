@@ -11,7 +11,7 @@ using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
-namespace Billing_Solution
+namespace IBS
 {
     public partial class UC_ManagingUsers : UserControl
     {

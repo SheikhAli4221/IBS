@@ -1,7 +1,7 @@
 ﻿// File: DBConnector.cs
 using MySql.Data.MySqlClient;
 
-namespace Billing_Solution
+namespace IBS
 {
     public static class DBConnector
     {

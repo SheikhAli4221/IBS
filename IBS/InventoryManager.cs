@@ -9,7 +9,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace Billing_Solution
+namespace IBS
 {
     public partial class InventoryManager : Form
     {

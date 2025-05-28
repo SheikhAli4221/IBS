@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
-namespace Billing_Solution
+namespace IBS
 {
     public partial class MR_Low : UserControl
     {

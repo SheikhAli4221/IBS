@@ -4,7 +4,7 @@ using System.Drawing.Drawing2D;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
 
-namespace Billing_Solution
+namespace IBS
 {
     public partial class Login : Form
     {

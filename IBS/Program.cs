@@ -1,4 +1,4 @@
-namespace Billing_Solution
+namespace IBS
 {
     internal static class Program
     {
