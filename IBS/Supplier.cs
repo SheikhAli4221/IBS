@@ -43,62 +43,62 @@ namespace IBS
 
         private void LoadData()
         {
-            string suppid = textBox1.Text;
-            string pmntid = textBox2.Text;
+            string suppid = textBox1.Text.Trim();
+            string pmntid = textBox2.Text.Trim();
+
+            if (string.IsNullOrEmpty(suppid) && string.IsNullOrEmpty(pmntid))
+            {
+                MessageBox.Show("Please enter at least Supplier ID");
+                return;
+            }
+
+            string query;
             using (MySqlConnection conn = DBConnector.GetConnection())
             {
-                if (suppid != "")
+                try
                 {
-                    try
+                    conn.Open();
+                    MySqlCommand cmd;
+
+                    if (string.IsNullOrEmpty(pmntid))
                     {
-                        conn.Open();
-                        string query = "SELECT u.sup_id AS SupplierID, u.sup_name AS SupplierName, c.pmnt_id AS PaymentID, c.pmnt_date AS PaymentDate, c.pmnt_amount AS PaymentAmount, c.balance AS Balance, c.total AS Total FROM supplier u JOIN sup_pmnt c ON u.sup_id = c.sup_id WHERE c.sup_id LIKE @suppid;"; // your table or custom SELECT
-                        MySqlCommand cmd = new MySqlCommand(query, conn);
+                        // Only filter by supplier ID
+                        query = @"SELECT u.sup_id AS SupplierID, u.sup_name AS SupplierName,
+                          c.pmnt_id AS PaymentID, c.pmnt_date AS PaymentDate,
+                          c.pmnt_amount AS PaymentAmount, c.balance AS Balance, c.total AS Total
+                          FROM supplier u
+                          JOIN sup_pmnt c ON u.sup_id = c.sup_id
+                          WHERE c.sup_id = @suppid;";
+                        cmd = new MySqlCommand(query, conn);
+                        cmd.Parameters.AddWithValue("@suppid", suppid);
+                    }
+                    else
+                    {
+                        // Filter by both supplier and payment ID
+                        query = @"SELECT u.sup_id AS SupplierID, u.sup_name AS SupplierName,
+                          c.pmnt_id AS PaymentID, c.pmnt_date AS PaymentDate,
+                          c.pmnt_amount AS PaymentAmount, c.balance AS Balance, c.total AS Total
+                          FROM supplier u
+                          JOIN sup_pmnt c ON u.sup_id = c.sup_id
+                          WHERE c.sup_id = @suppid AND c.pmnt_id = @pmntid;";
+                        cmd = new MySqlCommand(query, conn);
                         cmd.Parameters.AddWithValue("@suppid", suppid);
                         cmd.Parameters.AddWithValue("@pmntid", pmntid);
-                        MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
-                        DataTable dt = new DataTable();
-                        adapter.Fill(dt);
+                    }
 
-                        dataGridView1.DataSource = dt; // bind to DataGridView
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Error: " + ex.Message);
-                    }
-                    finally
-                    {
-                        conn.Close();
-                    }
-                }
-                else if (suppid == "" && pmntid == "")
-                {
-                    MessageBox.Show("Please enter at least Supplier ID");
-                    return;
-                }
-                else
-                {
-                    try
-                    {
-                        conn.Open();
-                        string query = "SELECT u.sup_id AS SupplierID, u.sup_name AS SupplierName, c.pmnt_id AS PaymentID, c.pmnt_date AS PaymentDate, c.pmnt_amount AS PaymentAmount, c.balance AS Balance, c.total AS Total FROM supplier u JOIN sup_pmnt c ON u.sup_id = c.sup_id WHERE u.sup_id = @suppid && c.pmnt_id = @pmnt_id;"; // your table or custom SELECT
-                        MySqlCommand cmd = new MySqlCommand(query, conn);
-                        cmd.Parameters.AddWithValue("@suppid", suppid);
-                        cmd.Parameters.AddWithValue("@pmntid", pmntid);
-                        MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
-                        DataTable dt = new DataTable();
-                        adapter.Fill(dt);
+                    MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
 
-                        dataGridView1.DataSource = dt; // bind to DataGridView
-                    }
-                    catch (Exception ex)
-                    {
-                        MessageBox.Show("Error: " + ex.Message);
-                    }
-                    finally
-                    {
-                        conn.Close();
-                    }
+                    dataGridView1.DataSource = dt;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Error loading data:\n" + ex.Message);
+                }
+                finally
+                {
+                    conn.Close();
                 }
             }
         }
